@@ -1,4 +1,4 @@
-# n8n-nodes-schedurly
+# @schedurly/n8n-nodes-schedurly
 
 Schedule and publish social media posts from your n8n workflows with [Schedurly](https://schedurly.com). Save drafts, schedule posts to any connected channel, upload images and videos, read channel analytics, and start workflows when a post publishes or fails.
 
@@ -8,7 +8,7 @@ Schedule and publish social media posts from your n8n workflows with [Schedurly]
 
 On n8n Cloud, open the nodes panel, search for **Schedurly** and install it.
 
-On a self-hosted n8n, go to **Settings > Community Nodes**, select **Install**, and enter `n8n-nodes-schedurly`. See the n8n [community nodes installation guide](https://docs.n8n.io/integrations/community-nodes/installation/) for details.
+On a self-hosted n8n, go to **Settings > Community Nodes**, select **Install**, and enter `@schedurly/n8n-nodes-schedurly`. See the n8n [community nodes installation guide](https://docs.n8n.io/integrations/community-nodes/installation/) for details.
 
 ## Credentials
 
