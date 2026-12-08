@@ -1,6 +1,6 @@
 {
 	"name": "@schedurly/n8n-nodes-schedurly",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "Schedule and publish social media posts from n8n with Schedurly.",
 	"license": "MIT",
 	"homepage": "https://schedurly.com/integrations/n8n",
