@@ -1,5 +1,5 @@
 {
-	"node": "n8n-nodes-schedurly.schedurlyTrigger",
+	"node": "@schedurly/n8n-nodes-schedurly.schedurlyTrigger",
 	"nodeVersion": "1.0",
 	"codexVersion": "1.0",
 	"categories": ["Marketing & Content"],
