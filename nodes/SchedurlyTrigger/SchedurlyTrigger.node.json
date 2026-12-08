@@ -1,0 +1,14 @@
+{
+	"node": "n8n-nodes-schedurly.schedurlyTrigger",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Marketing & Content"],
+	"resources": {
+		"credentialDocumentation": [
+			{ "url": "https://github.com/schedurly/n8n-nodes-schedurly#credentials" }
+		],
+		"primaryDocumentation": [
+			{ "url": "https://github.com/schedurly/n8n-nodes-schedurly#readme" }
+		]
+	}
+}
