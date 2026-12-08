@@ -1,0 +1,5 @@
+dist
+node_modules
+
+# Local n8n dev owner (test only)
+.n8n-dev-owner.local
