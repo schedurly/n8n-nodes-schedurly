@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Requests go to `https://api.schedurly.com/v1` directly instead of through `schedurly.com/api/v1`.
+- IDs taken from API responses are encoded before they are used in a request path.
+
 ## 0.1.1
 
 - Published from GitHub Actions with npm provenance.
