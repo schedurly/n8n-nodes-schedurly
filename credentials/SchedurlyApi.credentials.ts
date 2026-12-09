@@ -39,7 +39,7 @@ export class SchedurlyApi implements ICredentialType {
 
 	test: ICredentialTestRequest = {
 		request: {
-			baseURL: 'https://schedurly.com/api/v1',
+			baseURL: 'https://api.schedurly.com/v1',
 			url: '/account',
 		},
 	};

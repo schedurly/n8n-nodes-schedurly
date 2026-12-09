@@ -15,6 +15,7 @@ import { channelFields, channelOperations } from './descriptions/ChannelDescript
 import { mediaFields, mediaOperations } from './descriptions/MediaDescription';
 import { postFields, postOperations } from './descriptions/PostDescription';
 import {
+	pathSegment,
 	schedurlyApiRequest,
 	schedurlyApiRequestAllItems,
 	toScheduleDate,
@@ -312,7 +313,7 @@ async function uploadMedia(this: IExecuteFunctions, i: number): Promise<IDataObj
 	const completed = await schedurlyApiRequest.call(
 		this,
 		'POST',
-		`/media/uploads/${upload.uploadId as string}/complete`,
+		`/media/uploads/${pathSegment(upload.uploadId)}/complete`,
 	);
 	return (completed.media as IDataObject) ?? completed;
 }

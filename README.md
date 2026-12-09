@@ -53,6 +53,8 @@ Every create request carries an idempotency key. If n8n retries an item in the s
 
 When you activate the workflow, the node registers its webhook URL with Schedurly and stores the signing secret in the workflow. Each request is checked with an HMAC-SHA256 signature and a five-minute timestamp window, and requests that fail the check are rejected. Deactivating the workflow removes the webhook from Schedurly.
 
+The trigger needs an API key that can write posts. A read-only key cannot register or remove the webhook.
+
 Example event:
 
 ```json

@@ -9,7 +9,7 @@ import type {
 } from 'n8n-workflow';
 import { NodeApiError, NodeConnectionTypes } from 'n8n-workflow';
 
-import { schedurlyApiRequest } from '../Schedurly/GenericFunctions';
+import { pathSegment, schedurlyApiRequest } from '../Schedurly/GenericFunctions';
 
 const TOLERANCE_SECONDS = 300;
 
@@ -103,7 +103,7 @@ export class SchedurlyTrigger implements INodeType {
 					return true;
 				// The secret is shown only once, so an endpoint for this URL without a stored secret is replaced.
 				for (const item of items.filter((entry) => entry.url === url || entry.id === state.webhookId))
-					await schedurlyApiRequest.call(this, 'DELETE', `/webhooks/${item.id as string}`);
+					await schedurlyApiRequest.call(this, 'DELETE', `/webhooks/${pathSegment(item.id)}`);
 				delete state.webhookId;
 				delete state.webhookSecret;
 				return false;
@@ -126,7 +126,7 @@ export class SchedurlyTrigger implements INodeType {
 				const state = this.getWorkflowStaticData('node') as WebhookState;
 				if (state.webhookId) {
 					try {
-						await schedurlyApiRequest.call(this, 'DELETE', `/webhooks/${state.webhookId}`);
+						await schedurlyApiRequest.call(this, 'DELETE', `/webhooks/${pathSegment(state.webhookId)}`);
 					} catch (error) {
 						// Already removed in Schedurly. Any other failure leaves the subscription in place.
 						if ((error as NodeApiError).httpCode !== '404') return false;

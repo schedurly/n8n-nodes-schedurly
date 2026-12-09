@@ -9,7 +9,11 @@ import type {
 } from 'n8n-workflow';
 import { NodeApiError } from 'n8n-workflow';
 
-export const BASE_URL = 'https://schedurly.com/api/v1';
+/** The API's own host. Requests no longer pass through the website, which shared one rate limit across customers. */
+export const BASE_URL = 'https://api.schedurly.com/v1';
+
+/** An id used as one path segment. IDs come from the user or from API responses; neither may add segments or a query. */
+export const pathSegment = (id: unknown) => encodeURIComponent(String(id));
 
 type Context = IExecuteFunctions | ILoadOptionsFunctions | IHookFunctions;
 
