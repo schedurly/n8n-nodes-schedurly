@@ -1,4 +1,4 @@
-import { createHmac, timingSafeEqual } from 'node:crypto';
+import { createHash, createHmac, timingSafeEqual } from 'node:crypto';
 import type {
 	IDataObject,
 	IHookFunctions,
@@ -82,7 +82,7 @@ export class SchedurlyTrigger implements INodeType {
 			},
 			{
 				displayName:
-					'Schedurly sends events to public HTTPS URLs only. A local n8n needs a public HTTPS address, such as a tunnel, to receive them.',
+					'Use a key with webhooks:read and webhooks:write permissions. Schedurly sends events to public HTTPS URLs only. A local n8n needs a public HTTPS address, such as a tunnel, to receive them.',
 				name: 'notice',
 				type: 'notice',
 				default: '',
@@ -98,11 +98,13 @@ export class SchedurlyTrigger implements INodeType {
 				const events = this.getNodeParameter('events') as string[];
 				const response = await schedurlyApiRequest.call(this, 'GET', '/webhooks');
 				const items = (response.items as IDataObject[]) ?? [];
+				const urlHash = createHash('sha256').update(new URL(url).href).digest('hex');
+				const matches = (item: IDataObject) => item.urlHash === urlHash || item.url === url;
 				const current = items.find((item) => item.id === state.webhookId);
-				if (current && current.url === url && current.enabled && sameEvents(current.events, events) && state.webhookSecret)
+				if (current && matches(current) && current.enabled && sameEvents(current.events, events) && state.webhookSecret)
 					return true;
 				// The secret is shown only once, so an endpoint for this URL without a stored secret is replaced.
-				for (const item of items.filter((entry) => entry.url === url || entry.id === state.webhookId))
+				for (const item of items.filter((entry) => matches(entry) || entry.id === state.webhookId))
 					await schedurlyApiRequest.call(this, 'DELETE', `/webhooks/${pathSegment(item.id)}`);
 				delete state.webhookId;
 				delete state.webhookSecret;
