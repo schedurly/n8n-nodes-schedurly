@@ -38,5 +38,5 @@ jobs:
       - name: Run build
         run: 'npm run build'
 
-      - name: Check trigger security
-        run: node --test tests/trigger.test.cjs
+      - name: Check trigger security and package contents
+        run: npm test
