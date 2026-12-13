@@ -1,7 +1,7 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { createHash, createHmac } = require('node:crypto');
-const { SchedurlyTrigger, verifySignature } = require('../dist/nodes/SchedurlyTrigger/SchedurlyTrigger.node.js');
+const { SchedurlyTrigger, verifySignature } = require('../connector/dist/nodes/SchedurlyTrigger/SchedurlyTrigger.node.js');
 
 test('the trigger recognizes the hash of its canonical URL without deleting other endpoints', async () => {
 	const url = 'https://receiver.example:443/hook';

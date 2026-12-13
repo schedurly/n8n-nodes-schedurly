@@ -1,63 +1,45 @@
 {
-	"name": "@schedurly/n8n-nodes-schedurly",
-	"version": "0.1.2",
-	"description": "Schedule and publish social media posts from n8n with Schedurly.",
-	"license": "MIT",
-	"homepage": "https://schedurly.com/integrations/n8n",
-	"keywords": [
-		"n8n-community-node-package",
-		"n8n",
-		"schedurly",
-		"social media",
-		"scheduling",
-		"marketing"
+	"name": "schedurly-n8n-development",
+	"private": true,
+	"workspaces": [
+		"connector"
 	],
-	"author": {
-		"name": "Schedurly",
-		"email": "contact@schedurly.com",
-		"url": "https://schedurly.com"
-	},
-	"repository": {
-		"type": "git",
-		"url": "git+https://github.com/schedurly/n8n-nodes-schedurly.git"
-	},
 	"scripts": {
-		"build": "n8n-node build",
-		"build:watch": "tsc --watch",
-		"dev": "n8n-node dev",
-		"lint": "n8n-node lint",
-		"lint:fix": "n8n-node lint --fix",
-		"release": "n8n-node release",
-		"prepublishOnly": "n8n-node prerelease"
+		"build": "npm run build --workspace=connector --",
+		"build:watch": "npm run build:watch --workspace=connector --",
+		"dev": "npm run dev --workspace=connector --",
+		"lint": "npm run lint --workspace=connector --",
+		"lint:fix": "npm run lint:fix --workspace=connector --",
+		"release": "npm run release --workspace=connector --",
+		"stage:docs": "node scripts/stage-docs.cjs",
+		"prebuild": "npm run stage:docs",
+		"prerelease": "npm run stage:docs",
+		"test": "node --test tests/*.test.cjs"
 	},
-	"files": [
-		"dist"
-	],
-	"n8n": {
-		"n8nNodesApiVersion": 1,
-		"strict": true,
-		"credentials": [
-			"dist/credentials/SchedurlyApi.credentials.js"
-		],
-		"nodes": [
-			"dist/nodes/Schedurly/Schedurly.node.js",
-			"dist/nodes/SchedurlyTrigger/SchedurlyTrigger.node.js"
-		]
-	},
-	"devDependencies": {
-		"@n8n/node-cli": "^1.5.5",
-		"eslint": "9.32.0",
-		"prettier": "3.6.2",
-		"release-it": "^21.1.0",
-		"typescript": "5.9.2"
-	},
-	"peerDependencies": {
-		"n8n-workflow": "*"
-	},
-	"bugs": {
-		"url": "https://github.com/schedurly/n8n-nodes-schedurly/issues"
-	},
-	"publishConfig": {
-		"access": "public"
+	"overrides": {
+		"@langchain/classic": {
+			"uuid": "11.1.1"
+		},
+		"@langchain/community": {
+			"uuid": "11.1.1"
+		},
+		"@n8n/backend-network": {
+			"qs": "6.17.2"
+		},
+		"@n8n/node-cli": {
+			"rimraf": "6.1.5"
+		},
+		"@oclif/core": {
+			"minimatch": "11.0.13"
+		},
+		"@ts-morph/common": {
+			"minimatch": "11.0.13"
+		},
+		"@typescript-eslint/typescript-estree": {
+			"minimatch": "11.0.13"
+		},
+		"css-select": {
+			"css-what": "8.1.0"
+		}
 	}
 }
