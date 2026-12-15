@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.3
+
+- Schedurly Trigger matches webhook subscriptions by scope without exposing destination URLs.
+- The package homepage is https://schedurly.com.
+
 ## 0.1.2
 
 - Requests go to `https://api.schedurly.com/v1` directly instead of through `schedurly.com/api/v1`.
