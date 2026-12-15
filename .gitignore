@@ -4,6 +4,3 @@ node_modules
 # Local n8n dev owner (test only)
 .n8n-dev-owner.local
 
-# Copied from the repository root for the npm package.
-/connector/README.md
-/connector/LICENSE.md
