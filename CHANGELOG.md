@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.4
+
+- Refresh the package provenance from the current source history. Node behavior, credentials and workflow compatibility are unchanged.
+
 ## 0.1.3
 
 - Schedurly Trigger matches webhook subscriptions by scope without exposing destination URLs.
