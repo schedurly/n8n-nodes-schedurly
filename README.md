@@ -95,7 +95,17 @@ Schedurly delivers to public HTTPS URLs on port 443. n8n Cloud works as is. A se
 
 ## Compatibility
 
-Built with `@n8n/node-cli` 1.5 against `n8n-workflow` 3.5 and tested with the current n8n Docker image.
+The node uses the host's `n8n-workflow` peer. Its npm package has no runtime dependencies.
+
+For local development, use Node.js 24 and pnpm 11.25.0. The workspace pins apply only to the development tools. Run these checks from the repository root.
+
+```sh
+pnpm install --frozen-lockfile --ignore-scripts
+pnpm audit --audit-level low
+pnpm run lint
+pnpm run build
+pnpm test
+```
 
 ## Resources
 

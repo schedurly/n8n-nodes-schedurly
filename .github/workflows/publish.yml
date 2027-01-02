@@ -80,11 +80,18 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
-          node-version: 'lts/*'
-          cache: 'npm'
+          node-version: '24'
+
+      - name: Install pinned development tools
+        run: |
+          npm install --prefix "$RUNNER_TEMP/pnpm" --ignore-scripts --no-audit --no-fund pnpm@11.25.0
+          echo "$RUNNER_TEMP/pnpm/node_modules/.bin" >> "$GITHUB_PATH"
 
       - name: Install dependencies
-        run: 'npm ci'
+        run: pnpm install --frozen-lockfile --ignore-scripts
+
+      - name: Audit the full development tree
+        run: pnpm audit --audit-level low
 
       - name: Release
         # Publishes to npm with a provenance attestation (requires id-token: write above).

@@ -1,0 +1,7 @@
+# Development tools only. Consumers use their host's n8n-workflow peer.
+overrides:
+  '@n8n/node-cli>rimraf': '6.1.7'
+  '@n8n/eslint-plugin-community-nodes>css-select': '7.0.0'
+  'minimatch@10': '11.0.33'
+  'uuid@10': '11.1.1'
+  '@n8n/ai-utilities>@langchain/core': '1.5.7'
